@@ -41,7 +41,7 @@
     mask-image: radial-gradient(circle at var(--origin-x) var(--origin-y),
       black max(0px, var(--wave-radius) - 54px), transparent max(1px, var(--wave-radius) + 54px));
   }
-  :root[data-change="locale"]::view-transition-new(root) { animation: dissolve .28s ease-out both; }
+  :root:not([data-change])::view-transition-new(root) { animation: dissolve .28s ease-out both; }
   .theme svg { animation: turn .46s var(--settle); }
   @supports not (view-transition-name: root) {
     :root, .sky, article, .phone, .btn, header, #download { transition: color .4s, background-color .4s, box-shadow .4s; }

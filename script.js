@@ -132,125 +132,72 @@ window.addEventListener('resize', () => {
 const picker = document.querySelector('.language');
 const language = picker.querySelector('.language-trigger');
 const menu = picker.querySelector('#languages');
-const options = [...menu.querySelectorAll('button')];
+const options = [...menu.querySelectorAll('a')];
+const selectedLanguage = menu.querySelector('[aria-checked="true"]');
 const themeButton = document.querySelector('.theme');
-let mode = 'light';
-try {
-  const saved = localStorage.getItem('hikari-language');
-  if (Object.hasOwn(locales, saved)) language.value = saved;
-  if (localStorage.getItem('hikari-mode') === 'dark') mode = 'dark';
-} catch { /* Local file previews may block storage. */ }
+let mode = document.documentElement.dataset.theme || 'light';
+const assets = new URL('assets/', document.querySelector('script[src$="script.js"]').src);
+const pictures = [...document.querySelectorAll('img[src*="screenshots/"]')];
+const galleryLabels = shots.map(shot => shot.querySelector('strong').textContent);
+const themedURL = url => url.replace(/_(light|dark)\./, '_' + mode + '.');
 
-function renderScreens(copy) {
-  const folder = `assets/screenshots/${language.value}`;
-  // The author and reader keep the original README mock screenshots.
-  const source = key => `${folder}/${key}_${mode}.${key === 'author' || key === 'reader' ? 'jpg' : 'webp'}`;
-  for (const shot of shots) {
-    const key = shot.dataset.screen;
-    const label = copy.screens[key];
-    const img = shot.querySelector('img');
-    const pending = () => {
+function renderTheme() {
+  document.documentElement.dataset.theme = mode;
+  document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#101b31' : '#f1faff';
+  themeButton.setAttribute('aria-label', themeButton.dataset[mode === 'light' ? 'dark' : 'light']);
+  for (const img of pictures) {
+    img.dataset.original ||= img.getAttribute('src');
+    const url = themedURL(img.dataset.original);
+    const shot = img.closest('[data-screen]');
+    if (shot) {
+      shot.href = url;
+      shot.querySelector('strong').textContent = galleryLabels[shots.indexOf(shot)];
+    }
+    const fallback = () => {
       img.onerror = null;
-      shot.removeAttribute('href');
-      shot.querySelector('strong').textContent = `${label} · ${copy.pending}`;
-      img.src = 'assets/placeholder.svg';
+      if (shot) {
+        shot.removeAttribute('href');
+        shot.querySelector('strong').textContent += ' · ' + language.dataset.pending;
+      }
+      img.src = new URL('placeholder.svg', assets);
     };
-    const url = source(key);
-    shot.querySelector('strong').textContent = label;
-    shot.href = url;
-    img.onerror = pending;
-    img.src = url;
-  }
-  for (const [position, key] of [['front', 'home'], ['back', 'detail']]) {
-    const hero = document.querySelector(`.${position} img`);
-    hero.alt = copy.screens[key];
-    hero.onerror = () => {
-      hero.onerror = null;
-      hero.src = 'assets/placeholder.svg';
-    };
-    hero.src = source(key);
+    img.onerror = fallback;
+    if (img.getAttribute('src') !== url) img.src = url;
+    else if (img.complete && !img.naturalWidth) fallback();
   }
   for (const card of previews) {
-    const key = card.dataset.preview;
     const link = card.querySelector('a');
-    link.href = source(key);
-    link.setAttribute('aria-label', `${link.textContent} · ${copy.nav[1]} · ${copy.screens[key]}`);
-    card.querySelector('img').src = source(key === 'home' ? 'spotlight' : key);
+    const shot = shots.find(item => item.dataset.screen === card.dataset.preview);
+    link.href = themedURL(link.href);
+    link.setAttribute('aria-label', [link.textContent, viewer.getAttribute('aria-label'), galleryLabels[shots.indexOf(shot)]].join(' · '));
   }
-}
-
-function render() {
-  const copy = locales[language.value];
-  const one = selector => document.querySelector(selector);
-  const setTexts = (selector, values) => document.querySelectorAll(selector).forEach((node, i) => {
-    node.textContent = values[i];
-  });
-  document.documentElement.lang = language.value;
-  document.documentElement.dataset.theme = mode;
-  document.title = `${copy.name === 'Hikari' ? 'Hikari' : copy.name + ' Hikari'} · ${copy.intro} · Android`;
-  one('meta[name="description"]').content = copy.description.join(language.value === 'en' ? ' ' : '');
-  one('meta[name="theme-color"]').content = mode === 'dark' ? '#101b31' : '#f1faff';
-  one('.logo b').textContent = copy.name;
-  one('.logo span').hidden = copy.name === 'Hikari';
-  one('nav').setAttribute('aria-label', copy.menu);
-  const label = options.find(option => option.value === language.value).textContent;
-  language.querySelector('span').textContent = label;
-  language.setAttribute('aria-label', `${copy.language}: ${label}`);
-  one('#language-heading').textContent = copy.language;
-  options.forEach(option => option.setAttribute('aria-checked', option.value === language.value));
-  themeButton.setAttribute('aria-label', mode === 'light' ? copy.dark : copy.light);
-  setTexts('nav a', copy.nav);
-  setTexts('h1 b', copy.headline);
-  setTexts('.lead span', copy.description);
-  one('.kicker').textContent = copy.intro;
-  one('.meta span').textContent = copy.min;
-  setTexts('.actions span', [copy.android, copy.nav[1]]);
-  setTexts('.section h2 span', copy.nav.slice(1, 3));
-  viewer.setAttribute('aria-label', copy.nav[1]);
-  document.querySelectorAll('.controls button, .viewer-bar button').forEach((button, i) => {
-    button.setAttribute('aria-label', copy.controls[i]);
-  });
-  setTexts('article h3 span, .feature-list h3, article p', copy.features.flat());
-  one('#download h2').textContent = copy.download;
-  one('#download p').textContent = copy.install;
-  one('#download .btn span').textContent = copy.github;
-  one('footer p').textContent = copy.legal;
-  one('footer .rights-note').textContent = copy.rights;
-  setTexts('footer a', copy.footer);
-  renderScreens(copy);
   updateControls();
   updateNavigation();
-}
-
-function applyPreferences() {
-  render();
-  try {
-    localStorage.setItem('hikari-language', language.value);
-    localStorage.setItem('hikari-mode', mode);
-  } catch { /* Keep the choice for this page even without storage. */ }
 }
 function setMenu(open, restoreFocus = false) {
   language.setAttribute('aria-expanded', open);
   menu.inert = !open;
-  if (open) options.find(option => option.value === language.value).focus({ preventScroll: true });
+  if (open) selectedLanguage.focus({ preventScroll: true });
   else if (restoreFocus) language.focus({ preventScroll: true });
 }
 
 language.onclick = () => setMenu(menu.inert);
 options.forEach(option => {
-  option.onclick = () => {
+  option.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     setMenu(false, true);
-    if (language.value === option.value) return;
-    transitionPage('locale', () => {
-      language.value = option.value;
-      applyPreferences();
-    });
-  };
+    if (option === selectedLanguage) event.preventDefault();
+    else {
+      const section = nav.querySelector('[aria-current]')?.hash || location.hash;
+      option.hash = section === '#top' ? '' : section;
+    }
+  });
 });
 picker.addEventListener('keydown', event => {
   const index = options.indexOf(event.target);
   const last = options.length - 1;
   switch (event.key) {
+    case ' ': if (index < 0) return; options[index].click(); break;
     case 'Escape': setMenu(false, true); break;
     case 'ArrowDown':
     case 'ArrowUp': {
@@ -307,7 +254,8 @@ function transitionPage(kind, update) {
 
 themeButton.onclick = () => transitionPage('theme', () => {
   mode = mode === 'light' ? 'dark' : 'light';
-  applyPreferences();
+  renderTheme();
+  try { localStorage.setItem('hikari-mode', mode); } catch { /* Storage is optional. */ }
 });
 // Some browsers target the root snapshot during the wave, even over the switch.
 document.documentElement.addEventListener('click', event => {
@@ -317,7 +265,7 @@ document.documentElement.addEventListener('click', event => {
     themeButton.click();
   }
 });
-render();
+renderTheme();
 
 // Stagger only elements entering together; offscreen items never block the layout.
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {

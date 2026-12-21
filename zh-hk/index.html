@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1faff">
+  <title>繪光 Hikari-Pixiv 官網｜開源第三方 Pixiv Android 用戶端</title>
+  <meta name="description" content="用繪光瀏覽 Pixiv 插畫和漫畫，追蹤畫師，對照原文與譯文閱讀小說。支援下載作品、自動歸檔及 WebDAV 閱讀進度同步。預覽介面，下載適用於 Android 14 或以上版本的 APK。">
+  <link rel="canonical" href="https://hikari-pixiv-site.pages.dev/zh-hk/">
+  <link rel="alternate" hreflang="zh-CN" href="https://hikari-pixiv-site.pages.dev/">
+  <link rel="alternate" hreflang="zh-HK" href="https://hikari-pixiv-site.pages.dev/zh-hk/">
+  <link rel="alternate" hreflang="en" href="https://hikari-pixiv-site.pages.dev/en/">
+  <link rel="alternate" hreflang="ja" href="https://hikari-pixiv-site.pages.dev/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://hikari-pixiv-site.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hikari-Pixiv">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="og:url" content="https://hikari-pixiv-site.pages.dev/zh-hk/">
+  <meta property="og:title" content="繪光 Hikari-Pixiv 官網｜開源第三方 Pixiv Android 用戶端">
+  <meta property="og:description" content="用繪光瀏覽 Pixiv 插畫和漫畫，追蹤畫師，對照原文與譯文閱讀小說。支援下載作品、自動歸檔及 WebDAV 閱讀進度同步。預覽介面，下載適用於 Android 14 或以上版本的 APK。">
+  <meta property="og:image" content="https://hikari-pixiv-site.pages.dev/assets/share/zh-hk.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="繪光 Hikari-Pixiv 官網｜開源第三方 Pixiv Android 用戶端">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Hikari-Pixiv","alternateName":["绘光","繪光","Hikari"],"url":"https://hikari-pixiv-site.pages.dev/zh-hk/","description":"用繪光瀏覽 Pixiv 插畫和漫畫，追蹤畫師，對照原文與譯文閱讀小說。支援下載作品、自動歸檔及 WebDAV 閱讀進度同步。預覽介面，下載適用於 Android 14 或以上版本的 APK。","applicationCategory":"MultimediaApplication","operatingSystem":"Android 14+","inLanguage":["zh-CN","zh-HK","en","ja"],"image":"https://hikari-pixiv-site.pages.dev/assets/app-icon.png","screenshot":"https://hikari-pixiv-site.pages.dev/assets/screenshots/zh-hk/home_light.webp","downloadUrl":"https://github.com/silorny/Hikari-Pixiv/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>try { if (localStorage.getItem('hikari-mode') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  <link rel="icon" href="../assets/app-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../glow.css">
+  <link rel="stylesheet" href="../motion.css">
+  <noscript><style>.tools .language,.tools .theme,.controls{display:none}.static-languages{text-align:center;padding:12px;font-size:14px}.static-languages a{color:var(--blue)}</style></noscript>
+  <script src="../script.js" defer></script>
+  <script src="../glow.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="android" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18.6a11 11 0 0 1 22 0ZM6.9 13a1 1 0 1 0 .01 0zm10.2 0a1 1 0 1 0 .01 0z"/><path d="m5 4 3 5m11-5-3 5" stroke-width="1.5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.79-.24.79-.55v-2.13c-3.2.7-3.88-1.35-3.88-1.35-.53-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.18 1.77 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05a4.46 4.46 0 0 1 1.19 3.1c0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.07.78 2.15v3.12c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="spark" viewBox="0 0 32 32"><path stroke="none" fill="currentColor" d="M16 0C18 12 20 14 32 16 20 18 18 20 16 32 14 20 12 18 0 16 12 14 14 12 16 0Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#top"><img src="../assets/app-icon.png" width="42" height="42" alt=""><b>繪光</b> <span>Hikari</span></a>
+      <nav aria-label="主導覽">
+        <a href="#top" aria-current="location">首頁</a><a href="#screens">介面預覽</a><a href="#features">特色功能</a><a href="#download">下載</a>
+      </nav>
+      <div class="tools">
+        <div class="language">
+          <button class="language-trigger" aria-label="選擇語言: 繁體中文" data-pending="截圖待補" aria-haspopup="menu" aria-controls="languages" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>
+            <span>繁體中文</span>
+            <svg class="caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="languages" role="menu" aria-labelledby="language-heading" inert>
+            <strong id="language-heading">選擇語言</strong>
+            <a role="menuitemradio" tabindex="-1" lang="zh-CN" hreflang="zh-CN" aria-checked="false" href="../">简体中文</a>
+            <a role="menuitemradio" tabindex="-1" lang="zh-HK" hreflang="zh-HK" aria-checked="true" href="../zh-hk/">繁體中文</a>
+            <a role="menuitemradio" tabindex="-1" lang="en" hreflang="en" aria-checked="false" href="../en/">English</a>
+            <a role="menuitemradio" tabindex="-1" lang="ja" hreflang="ja" aria-checked="false" href="../ja/">日本語</a>
+          </div>
+        </div>
+        <button class="theme" data-light="切換至淺色模式" data-dark="切換至深色模式" aria-label="切換至深色模式">
+          <svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <a class="repo" aria-label="GitHub" href="https://github.com/silorny/Hikari-Pixiv"><svg><use href="#github"/></svg><span>GitHub</span><svg class="out"><use href="#out"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <noscript><div class="static-languages"><a lang="zh-CN" hreflang="zh-CN" href="../">简体中文</a> · <a lang="zh-HK" hreflang="zh-HK" href="../zh-hk/">繁體中文</a> · <a lang="en" hreflang="en" href="../en/">English</a> · <a lang="ja" hreflang="ja" href="../ja/">日本語</a></div></noscript>
+    <section class="sky">
+      <div class="sky-fade" aria-hidden="true"><div class="skylight"></div></div>
+      <div class="wrap hero">
+        <div class="copy">
+          <p class="kicker">開源的第三方 Pixiv 用戶端</p>
+          <h1><b>遇見好畫，</b><br><span><b>收藏靈感</b><svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffcf5e" stroke="none" d="M2 18Q87 -5 279 6L298 13Q200 5 34 23L0 22Z"/></svg></span><b>。</b></h1>
+          <p class="lead"><span>在繪光，瀏覽插畫與漫畫，追蹤喜愛的畫師，</span><br><span>也可以靜下心來，讀完一篇小說。</span></p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/silorny/Hikari-Pixiv/releases/latest"><svg><use href="#android"/></svg><span>下載 Android 版</span></a>
+            <a class="btn secondary" href="#screens"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="m4 18 4-4 3 3 5-6 5 5"/></svg><span>介面預覽</span></a>
+          </div>
+          <p class="meta"><span>Android 14 或以上</span> <i></i> v0.3.8.1 <i></i> MPL-2.0</p>
+        </div>
+        <div class="stage">
+          <img class="plane" src="../assets/flight.svg" alt="">
+          <div class="phone back"><img src="../assets/screenshots/zh-hk/detail_light.webp" alt="作品詳情" width="1272" height="2772"></div>
+          <div class="phone front"><img src="../assets/screenshots/zh-hk/home_light.webp" alt="首頁推薦" width="1272" height="2772" fetchpriority="high"></div>
+          <svg class="star s1"><use href="#spark"/></svg><svg class="star s2"><use href="#spark"/></svg><svg class="star s3"><use href="#spark"/></svg>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="screens" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <h2 id="gallery-title"><span>介面預覽</span><svg><use href="#spark"/></svg></h2>
+        <div class="controls" hidden>
+          <button aria-label="向左捲動"><svg class="prev"><use href="#arrow"/></svg></button>
+          <button aria-label="向右捲動"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="gallery">
+        <a data-screen="home" href="../assets/screenshots/zh-hk/home_light.webp"><img loading="lazy" width="1272" height="2772" src="../assets/screenshots/zh-hk/home_light.webp" alt=""><strong>首頁推薦</strong></a>
+        <a data-screen="ranking" href="../assets/screenshots/zh-hk/ranking_light.webp"><img loading="lazy" width="1272" height="2772" src="../assets/screenshots/zh-hk/ranking_light.webp" alt=""><strong>作品排行</strong></a>
+        <a data-screen="search" href="../assets/screenshots/zh-hk/search_light.webp"><img loading="lazy" width="1272" height="2772" src="../assets/screenshots/zh-hk/search_light.webp" alt=""><strong>搜尋探索</strong></a>
+        <a data-screen="detail" href="../assets/screenshots/zh-hk/detail_light.webp"><img loading="lazy" width="1272" height="2772" src="../assets/screenshots/zh-hk/detail_light.webp" alt=""><strong>作品詳情</strong></a>
+        <a data-screen="author" href="../assets/screenshots/zh-hk/author_light.jpg"><img loading="lazy" width="1272" height="2772" src="../assets/screenshots/zh-hk/author_light.jpg" alt=""><strong>作者主頁</strong></a>
+        <a data-screen="reader" href="../assets/screenshots/zh-hk/reader_light.jpg"><img loading="lazy" width="1272" height="2772" src="../assets/screenshots/zh-hk/reader_light.jpg" alt=""><strong>小說閱讀</strong></a>
+        <a data-screen="results" href="../assets/screenshots/zh-hk/results_light.webp"><img loading="lazy" width="1272" height="2772" src="../assets/screenshots/zh-hk/results_light.webp" alt=""><strong>搜尋結果</strong></a>
+        <a data-screen="tags" href="../assets/screenshots/zh-hk/tags_light.webp"><img loading="lazy" width="1272" height="2772" src="../assets/screenshots/zh-hk/tags_light.webp" alt=""><strong>作品標籤</strong></a>
+      </div>
+    </section>
+    <section class="wrap section" id="features">
+      <h2><span>特色功能</span><svg><use href="#spark"/></svg></h2>
+      <div class="features">
+        <article data-preview="home">
+          <h3><a href="../assets/screenshots/zh-hk/home_light.webp" aria-haspopup="dialog"><span>從一組特輯開始</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <p>瀏覽 Pixivision 特輯，或組合多個標籤搜尋。輕觸標籤，即可切換包含或排除。</p>
+          <div class="excerpt"><img loading="lazy" src="../assets/screenshots/zh-hk/spotlight_light.webp" alt=""></div>
+        </article>
+        <article data-preview="author">
+          <h3><a href="../assets/screenshots/zh-hk/author_light.jpg" aria-haspopup="dialog"><span>從一幅畫認識畫師</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <p>輕觸愛心收藏作品，到畫師主頁欣賞更多創作。追蹤後，就能在動態中看到新作。</p>
+          <div class="excerpt"><img loading="lazy" src="../assets/screenshots/zh-hk/author_light.jpg" alt=""></div>
+        </article>
+        <article data-preview="reader">
+          <h3><a href="../assets/screenshots/zh-hk/reader_light.jpg" aria-haspopup="dialog"><span>按自己的習慣讀小說</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <p>捲動閱讀或用音量鍵翻頁，字體大小與行距都能調整。下次開啟即可接續閱讀。</p>
+          <div class="excerpt"><img loading="lazy" src="../assets/screenshots/zh-hk/reader_light.jpg" alt=""></div>
+        </article>
+      </div>
+      <div class="feature-list">
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="18" height="22" rx="4"/><path d="M4 22l6-7 5 5 3-3 4 5M12 6V4h13a3 3 0 0 1 3 3v15h-2"/><circle cx="16" cy="12" r="1.6"/></svg>
+          <h3>漫畫，直向捲動或左右翻頁</h3>
+          <p>多頁作品可以直向連讀或左右翻頁。輕點兩下逐級放大，也能用雙指縮放查看細節。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h16M12 4v4M17 8Q15 18 5 22M8 12q2 5 7 8M15 28l6-16h2l6 16M17 23h10"/></svg>
+          <h3>原文與譯文對照閱讀</h3>
+          <p>啟用翻譯服務後，小說可雙語對照。簡介、留言和標籤也能分別選擇翻譯引擎。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M28 15v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h6l3 4h2M23 3v14m-5-5 5 5 5-5M9 21h8"/></svg>
+          <h3>下載時自動整理</h3>
+          <p>按畫師、作品或月份自動建立資料夾，亦可自訂檔名。下載可暫停、繼續或重試。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 6a9 9 0 0 0-11 9c0 6-3 6-3 8h24c0-2-3-2-3-8M12 27q4 4 8 0"/><circle cx="25" cy="7" r="4"/></svg>
+          <h3>追更也有休息時間</h3>
+          <p>畫師發佈新作或系列更新時都能收到通知。開啟夜間靜音，日間再檢查更新。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="17" width="24" height="11" rx="5.5"/><circle cx="10" cy="22.5" r="2.5"/><path d="M17 2q1 6 7 7-6 1-7 6-1-5-7-6 6-1 7-7ZM6 4v4M4 6h4"/></svg>
+          <h3>左手也能輕鬆操作</h3>
+          <p>慣用左手？將浮動工具列的主按鈕和回到頂部按鈕移到左側。凝光輪廓光亦可獨立開關。</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 22a6 6 0 0 1 0-12 9 9 0 0 1 17-1 6.5 6.5 0 0 1 1 13M12 26V14m-4 4 4-4 4 4m4-2v12m-4-4 4 4 4-4"/></svg>
+          <h3>換部裝置，繼續閱讀</h3>
+          <p>連接自己的 WebDAV 服務，同步閱讀進度、書籤、標籤及偏好設定，亦可從歷史備份還原。</p>
+        </article>
+      </div>
+    </section>
+    <section id="download">
+      <img loading="lazy" src="../assets/app-icon.png" alt="" width="70" height="70">
+      <h2>下載繪光</h2>
+      <p>適用於 Android 14 或以上版本。前往 GitHub 發佈頁面，下載並安裝 app-release.apk。</p>
+      <a class="btn" href="https://github.com/silorny/Hikari-Pixiv/releases/latest"><span>前往 GitHub 下載</span><svg class="out"><use href="#out"/></svg></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>繪光是獨立開發的第三方用戶端，與 pixiv 官方並無關聯。截圖中的作品屬各自作者所有。</p>
+    <small class="rights-note">本頁面展示的介面截圖僅用於演示應用功能，圖中涉及的插畫作品版權均歸原作者所有。如相關畫師對展示內容有異議，請透過 GitHub Issue 或電郵聯絡我們，我們會第一時間配合替換或移除。</small>
+    <a href="https://github.com/silorny/Hikari-Pixiv#readme">項目說明</a>
+    <a href="https://github.com/silorny/Hikari-Pixiv/releases">版本記錄</a>
+    <a href="https://github.com/silorny/Hikari-Pixiv/issues">回報問題</a>
+  </footer>
+  <dialog aria-label="介面預覽">
+    <img alt="">
+    <div class="viewer-bar">
+      <button aria-label="上一張"><svg class="prev"><use href="#arrow"/></svg></button>
+      <span aria-live="polite"></span>
+      <button aria-label="下一張"><svg><use href="#arrow"/></svg></button>
+      <button aria-label="關閉預覽" autofocus><svg viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

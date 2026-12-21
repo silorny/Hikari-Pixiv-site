@@ -293,13 +293,14 @@ header :is(a, .theme, .language-trigger):hover svg { filter: drop-shadow(0 0 5px
   transition: opacity .18s, transform .38s cubic-bezier(.18,1.22,.3,1);
 }
 #languages strong { display: block; padding: 9px 14px; font-size: 12px; color: var(--muted); }
-#languages button {
+#languages a {
+  display: flex; align-items: center; height: 44px; border-radius: 12px;
   padding: 0 14px; width: 100%; justify-content: space-between; font-size: 14px;
   font-weight: 550; transition: background .2s, color .2s; outline-offset: -2px;
 }
-#languages button:is(:hover,:focus-visible) { background: #73b4ff22; }
-#languages button[aria-checked="true"] { background: #428fff25; color: var(--blue); font-weight: 700; }
-#languages button[aria-checked="true"]::after {
+#languages a:is(:hover,:focus-visible) { background: #73b4ff22; }
+#languages a[aria-checked="true"] { background: #428fff25; color: var(--blue); font-weight: 700; }
+#languages a[aria-checked="true"]::after {
   content: ''; width: 6px; height: 11px; border: solid currentColor; border-width: 0 2px 2px 0;
   transform: translateY(-2px) rotate(45deg); margin-right: 4px;
 }

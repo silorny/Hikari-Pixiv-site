@@ -4,15 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1faff">
-  <meta name="description" content="绘光 Hikari 是一款开源的第三方 Pixiv Android 客户端。浏览插画与漫画，收藏作品，阅读小说。">
-  <title>绘光 Hikari · 第三方 Pixiv Android 客户端</title>
-  <link rel="icon" href="assets/app-icon.png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="glow.css">
-  <link rel="stylesheet" href="motion.css">
-  <script src="locales.js" defer></script>
-  <script src="script.js" defer></script>
-  <script src="glow.js" defer></script>
+  <title>绘光 Hikari-Pixiv 官网｜开源第三方 Pixiv Android 客户端</title>
+  <meta name="description" content="用绘光浏览 Pixiv 插画和漫画，关注画师，双语对照读小说。支持作品下载与自动归档、WebDAV 阅读进度同步。查看界面预览，下载适用于 Android 14 及以上版本的 APK。">
+  <link rel="canonical" href="https://hikari-pixiv-site.pages.dev/">
+  <link rel="alternate" hreflang="zh-CN" href="https://hikari-pixiv-site.pages.dev/">
+  <link rel="alternate" hreflang="zh-HK" href="https://hikari-pixiv-site.pages.dev/zh-hk/">
+  <link rel="alternate" hreflang="en" href="https://hikari-pixiv-site.pages.dev/en/">
+  <link rel="alternate" hreflang="ja" href="https://hikari-pixiv-site.pages.dev/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://hikari-pixiv-site.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hikari-Pixiv">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://hikari-pixiv-site.pages.dev/">
+  <meta property="og:title" content="绘光 Hikari-Pixiv 官网｜开源第三方 Pixiv Android 客户端">
+  <meta property="og:description" content="用绘光浏览 Pixiv 插画和漫画，关注画师，双语对照读小说。支持作品下载与自动归档、WebDAV 阅读进度同步。查看界面预览，下载适用于 Android 14 及以上版本的 APK。">
+  <meta property="og:image" content="https://hikari-pixiv-site.pages.dev/assets/share/zh-cn.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="绘光 Hikari-Pixiv 官网｜开源第三方 Pixiv Android 客户端">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Hikari-Pixiv","alternateName":["绘光","繪光","Hikari"],"url":"https://hikari-pixiv-site.pages.dev/","description":"用绘光浏览 Pixiv 插画和漫画，关注画师，双语对照读小说。支持作品下载与自动归档、WebDAV 阅读进度同步。查看界面预览，下载适用于 Android 14 及以上版本的 APK。","applicationCategory":"MultimediaApplication","operatingSystem":"Android 14+","inLanguage":["zh-CN","zh-HK","en","ja"],"image":"https://hikari-pixiv-site.pages.dev/assets/app-icon.png","screenshot":"https://hikari-pixiv-site.pages.dev/assets/screenshots/zh-cn/home_light.webp","downloadUrl":"https://github.com/silorny/Hikari-Pixiv/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <script>try { if (localStorage.getItem('hikari-mode') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  <link rel="icon" href="./assets/app-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./glow.css">
+  <link rel="stylesheet" href="./motion.css">
+  <noscript><style>.tools .language,.tools .theme,.controls{display:none}.static-languages{text-align:center;padding:12px;font-size:14px}.static-languages a{color:var(--blue)}</style></noscript>
+  <script src="./script.js" defer></script>
+  <script src="./glow.js" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -24,26 +44,26 @@
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="logo" href="#top"><img src="assets/app-icon.png" width="42" height="42" alt=""><b>绘光</b> <span>Hikari</span></a>
+      <a class="logo" href="#top"><img src="./assets/app-icon.png" width="42" height="42" alt=""><b>绘光</b> <span>Hikari</span></a>
       <nav aria-label="主导航">
         <a href="#top" aria-current="location">首页</a><a href="#screens">界面预览</a><a href="#features">特色功能</a><a href="#download">下载</a>
       </nav>
       <div class="tools">
         <div class="language">
-          <button class="language-trigger" value="zh-cn" aria-haspopup="menu" aria-controls="languages" aria-expanded="false">
+          <button class="language-trigger" aria-label="选择语言: 简体中文" data-pending="截图待补" aria-haspopup="menu" aria-controls="languages" aria-expanded="false">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>
             <span>简体中文</span>
             <svg class="caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div id="languages" role="menu" aria-labelledby="language-heading" inert>
             <strong id="language-heading">选择语言</strong>
-            <button role="menuitemradio" tabindex="-1" lang="zh-CN" value="zh-cn">简体中文</button>
-            <button role="menuitemradio" tabindex="-1" lang="zh-HK" value="zh-hk">繁體中文</button>
-            <button role="menuitemradio" tabindex="-1" lang="en" value="en">English</button>
-            <button role="menuitemradio" tabindex="-1" lang="ja" value="ja">日本語</button>
+            <a role="menuitemradio" tabindex="-1" lang="zh-CN" hreflang="zh-CN" aria-checked="true" href="./">简体中文</a>
+            <a role="menuitemradio" tabindex="-1" lang="zh-HK" hreflang="zh-HK" aria-checked="false" href="./zh-hk/">繁體中文</a>
+            <a role="menuitemradio" tabindex="-1" lang="en" hreflang="en" aria-checked="false" href="./en/">English</a>
+            <a role="menuitemradio" tabindex="-1" lang="ja" hreflang="ja" aria-checked="false" href="./ja/">日本語</a>
           </div>
         </div>
-        <button class="theme" aria-label="切换到深色模式">
+        <button class="theme" data-light="切换到浅色模式" data-dark="切换到深色模式" aria-label="切换到深色模式">
           <svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></svg>
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         </button>
@@ -52,6 +72,7 @@
     </div>
   </header>
   <main>
+    <noscript><div class="static-languages"><a lang="zh-CN" hreflang="zh-CN" href="./">简体中文</a> · <a lang="zh-HK" hreflang="zh-HK" href="./zh-hk/">繁體中文</a> · <a lang="en" hreflang="en" href="./en/">English</a> · <a lang="ja" hreflang="ja" href="./ja/">日本語</a></div></noscript>
     <section class="sky">
       <div class="sky-fade" aria-hidden="true"><div class="skylight"></div></div>
       <div class="wrap hero">
@@ -66,9 +87,9 @@
           <p class="meta"><span>Android 14 及以上</span> <i></i> v0.3.8.1 <i></i> MPL-2.0</p>
         </div>
         <div class="stage">
-          <img class="plane" src="assets/flight.svg" alt="">
-          <div class="phone back"><img src="assets/screenshots/zh-cn/detail_light.webp" alt="作品详情：《月と影》" width="1272" height="2772"></div>
-          <div class="phone front"><img src="assets/screenshots/zh-cn/home_light.webp" alt="绘光首页的插画特辑与推荐作品" width="1272" height="2772" fetchpriority="high"></div>
+          <img class="plane" src="./assets/flight.svg" alt="">
+          <div class="phone back"><img src="./assets/screenshots/zh-cn/detail_light.webp" alt="作品详情" width="1272" height="2772"></div>
+          <div class="phone front"><img src="./assets/screenshots/zh-cn/home_light.webp" alt="首页推荐" width="1272" height="2772" fetchpriority="high"></div>
           <svg class="star s1"><use href="#spark"/></svg><svg class="star s2"><use href="#spark"/></svg><svg class="star s3"><use href="#spark"/></svg>
         </div>
       </div>
@@ -82,33 +103,33 @@
         </div>
       </div>
       <div class="gallery">
-        <a data-screen="home" href="assets/screenshots/zh-cn/home_light.webp"><img loading="lazy" width="1272" height="2772" src="assets/screenshots/zh-cn/home_light.webp" alt=""><strong>首页推荐</strong></a>
-        <a data-screen="ranking" href="assets/screenshots/zh-cn/ranking_light.webp"><img loading="lazy" width="1272" height="2772" src="assets/screenshots/zh-cn/ranking_light.webp" alt=""><strong>作品排行</strong></a>
-        <a data-screen="search" href="assets/screenshots/zh-cn/search_light.webp"><img loading="lazy" width="1272" height="2772" src="assets/screenshots/zh-cn/search_light.webp" alt=""><strong>搜索发现</strong></a>
-        <a data-screen="detail" href="assets/screenshots/zh-cn/detail_light.webp"><img loading="lazy" width="1272" height="2772" src="assets/screenshots/zh-cn/detail_light.webp" alt=""><strong>作品详情</strong></a>
-        <a data-screen="author" href="assets/screenshots/zh-cn/author_light.jpg"><img loading="lazy" width="1272" height="2772" src="assets/screenshots/zh-cn/author_light.jpg" alt=""><strong>作者主页</strong></a>
-        <a data-screen="reader" href="assets/screenshots/zh-cn/reader_light.jpg"><img loading="lazy" width="1272" height="2772" src="assets/screenshots/zh-cn/reader_light.jpg" alt=""><strong>小说阅读</strong></a>
-        <a data-screen="results" href="assets/screenshots/zh-cn/results_light.webp"><img loading="lazy" width="1272" height="2772" src="assets/screenshots/zh-cn/results_light.webp" alt=""><strong>搜索结果</strong></a>
-        <a data-screen="tags" href="assets/screenshots/zh-cn/tags_light.webp"><img loading="lazy" width="1272" height="2772" src="assets/screenshots/zh-cn/tags_light.webp" alt=""><strong>作品标签</strong></a>
+        <a data-screen="home" href="./assets/screenshots/zh-cn/home_light.webp"><img loading="lazy" width="1272" height="2772" src="./assets/screenshots/zh-cn/home_light.webp" alt=""><strong>首页推荐</strong></a>
+        <a data-screen="ranking" href="./assets/screenshots/zh-cn/ranking_light.webp"><img loading="lazy" width="1272" height="2772" src="./assets/screenshots/zh-cn/ranking_light.webp" alt=""><strong>作品排行</strong></a>
+        <a data-screen="search" href="./assets/screenshots/zh-cn/search_light.webp"><img loading="lazy" width="1272" height="2772" src="./assets/screenshots/zh-cn/search_light.webp" alt=""><strong>搜索发现</strong></a>
+        <a data-screen="detail" href="./assets/screenshots/zh-cn/detail_light.webp"><img loading="lazy" width="1272" height="2772" src="./assets/screenshots/zh-cn/detail_light.webp" alt=""><strong>作品详情</strong></a>
+        <a data-screen="author" href="./assets/screenshots/zh-cn/author_light.jpg"><img loading="lazy" width="1272" height="2772" src="./assets/screenshots/zh-cn/author_light.jpg" alt=""><strong>作者主页</strong></a>
+        <a data-screen="reader" href="./assets/screenshots/zh-cn/reader_light.jpg"><img loading="lazy" width="1272" height="2772" src="./assets/screenshots/zh-cn/reader_light.jpg" alt=""><strong>小说阅读</strong></a>
+        <a data-screen="results" href="./assets/screenshots/zh-cn/results_light.webp"><img loading="lazy" width="1272" height="2772" src="./assets/screenshots/zh-cn/results_light.webp" alt=""><strong>搜索结果</strong></a>
+        <a data-screen="tags" href="./assets/screenshots/zh-cn/tags_light.webp"><img loading="lazy" width="1272" height="2772" src="./assets/screenshots/zh-cn/tags_light.webp" alt=""><strong>作品标签</strong></a>
       </div>
     </section>
     <section class="wrap section" id="features">
       <h2><span>特色功能</span><svg><use href="#spark"/></svg></h2>
       <div class="features">
         <article data-preview="home">
-          <h3><a href="assets/screenshots/zh-cn/home_light.webp" aria-haspopup="dialog"><span>从一组特辑开始</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <h3><a href="./assets/screenshots/zh-cn/home_light.webp" aria-haspopup="dialog"><span>从一组特辑开始</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
           <p>翻看 Pixivision 特辑，或组合多个标签搜索。点一下标签，就能在包含和排除之间切换。</p>
-          <div class="excerpt"><img loading="lazy" src="assets/screenshots/zh-cn/spotlight_light.webp" alt=""></div>
+          <div class="excerpt"><img loading="lazy" src="./assets/screenshots/zh-cn/spotlight_light.webp" alt=""></div>
         </article>
         <article data-preview="author">
-          <h3><a href="assets/screenshots/zh-cn/author_light.jpg" aria-haspopup="dialog"><span>从一幅画认识画师</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <h3><a href="./assets/screenshots/zh-cn/author_light.jpg" aria-haspopup="dialog"><span>从一幅画认识画师</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
           <p>点爱心收藏作品，去画师主页翻看更多创作。关注后，就能在动态里看到新作。</p>
-          <div class="excerpt"><img loading="lazy" src="assets/screenshots/zh-cn/author_light.jpg" alt=""></div>
+          <div class="excerpt"><img loading="lazy" src="./assets/screenshots/zh-cn/author_light.jpg" alt=""></div>
         </article>
         <article data-preview="reader">
-          <h3><a href="assets/screenshots/zh-cn/reader_light.jpg" aria-haspopup="dialog"><span>按自己的习惯读小说</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+          <h3><a href="./assets/screenshots/zh-cn/reader_light.jpg" aria-haspopup="dialog"><span>按自己的习惯读小说</span><svg aria-hidden="true"><use href="#out"/></svg></a></h3>
           <p>滚动阅读或用音量键翻页，字号和行距都能调。下次打开，接着上次读到的地方看。</p>
-          <div class="excerpt"><img loading="lazy" src="assets/screenshots/zh-cn/reader_light.jpg" alt=""></div>
+          <div class="excerpt"><img loading="lazy" src="./assets/screenshots/zh-cn/reader_light.jpg" alt=""></div>
         </article>
       </div>
       <div class="feature-list">
@@ -145,9 +166,9 @@
       </div>
     </section>
     <section id="download">
-      <img loading="lazy" src="assets/app-icon.png" alt="" width="70" height="70">
+      <img loading="lazy" src="./assets/app-icon.png" alt="" width="70" height="70">
       <h2>下载绘光</h2>
-      <p>适用于 Android 14 及以上版本。前往 GitHub 发布页，下载并安装 <b>app-release.apk</b>。</p>
+      <p>适用于 Android 14 及以上版本。前往 GitHub 发布页，下载并安装 app-release.apk。</p>
       <a class="btn" href="https://github.com/silorny/Hikari-Pixiv/releases/latest"><span>前往 GitHub 下载</span><svg class="out"><use href="#out"/></svg></a>
     </section>
   </main>
@@ -158,7 +179,7 @@
     <a href="https://github.com/silorny/Hikari-Pixiv/releases">版本记录</a>
     <a href="https://github.com/silorny/Hikari-Pixiv/issues">反馈问题</a>
   </footer>
-  <dialog aria-label="截图预览">
+  <dialog aria-label="界面预览">
     <img alt="">
     <div class="viewer-bar">
       <button aria-label="上一张"><svg class="prev"><use href="#arrow"/></svg></button>
