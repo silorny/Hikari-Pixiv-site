@@ -1,0 +1,94 @@
+/* Soft spill behind the hero. The cursor itself always stays native. */
+.sky { position: relative; isolation: isolate; }
+.sky-fade {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  mask-image: linear-gradient(black calc(100% - 155px), transparent);
+}
+.skylight {
+  position: absolute; top: -270px; left: -325px; width: 650px; height: 540px;
+  pointer-events: none; opacity: 0; transition: opacity .42s;
+  background: radial-gradient(ellipse, #fff8cf8c, #fffc 15%, #9ceaff40 37%, transparent 68%);
+}
+[data-theme="dark"] .skylight {
+  background: radial-gradient(ellipse, #8bf4ff30, #289ffa27 28%, #827dff15 49%, transparent 69%);
+}
+.skylight.lit { opacity: 1; }
+
+/* Glass fill, projected colour, and a separately masked specular rim. */
+.luminous {
+  --fill: #60daff63;
+  --falloff: #70afff38;
+  --rim: #469fff;
+  --aura: #239ffd42;
+  --shine: #ffffffeb;
+  --reach: 88px;
+  --pad: 0px;
+  --center: calc(var(--spot-x, 50%) + var(--pad)) calc(var(--spot-y, 50%) + var(--pad));
+  position: relative; isolation: isolate;
+  transition: color .2s, box-shadow .25s, scale .35s cubic-bezier(.22,1.7,.38,1);
+}
+[data-theme="dark"] .luminous {
+  --fill: #49e7ff52;
+  --falloff: #308bff4a;
+  --rim: #56d6ff;
+  --aura: #199bff66;
+  --shine: #e7ffffed;
+}
+footer .luminous { --pad: 9px; border-radius: 99px; }
+.btn:not(.secondary) {
+  --reach: 104px;
+  --fill: #23ccffa1;
+  --falloff: #12a1ff80;
+  --rim: #81faff;
+  --aura: #00bfff80;
+  background: linear-gradient(115deg, #088ffe, #126de9 63%, #365fec);
+  box-shadow: inset 0 1px 1px #ffffff70, inset 0 -2px 3px #084cc759, 0 10px 22px #1884f435;
+  text-shadow: 0 1px 3px #004a9a77;
+}
+.btn.secondary { --reach: 94px; }
+.luminous::before, .luminous::after {
+  content: ''; position: absolute; pointer-events: none; z-index: -1;
+  inset: calc(-1 * var(--pad)); border-radius: inherit;
+  opacity: 0; transition: opacity .36s ease-out;
+}
+.luminous::before {
+  background:
+    radial-gradient(ellipse var(--reach) 58px at var(--center), var(--fill), var(--falloff) 52%, transparent 100%),
+    radial-gradient(ellipse 90% 24px at var(--spot-x, 50%) 110%, var(--falloff), transparent 94%);
+  box-shadow: 0 6px 22px -6px var(--aura), inset 0 1px 2px #ffffff5e;
+}
+.luminous::after {
+  padding: 1.6px;
+  background: radial-gradient(ellipse var(--reach) 58px at var(--center), white, var(--shine) 26%, var(--rim) 53%, transparent 99%);
+  mask: linear-gradient(white, white) content-box, linear-gradient(white, white);
+  mask-composite: exclude;
+}
+@supports not (mask-composite: exclude) {
+  .luminous::after { display: none; }
+}
+.luminous.lit::before, .luminous.lit::after { opacity: var(--strength); transition-duration: .11s; }
+.luminous:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.luminous:focus-visible::before { opacity: .75; }
+.luminous:active:not(:disabled, .gallery a) { scale: .965; transition: scale .09s; }
+
+/* Keep the art unobscured: the glint tracks only the screen frame. */
+.gallery .luminous::before { display: none; }
+.gallery .luminous::after {
+  z-index: 1; bottom: auto; aspect-ratio: 1272/2772; box-sizing: border-box;
+  border-radius: 12% / 5.6%; padding: 5px;
+  background: radial-gradient(circle 210px at var(--center), white, var(--rim) 55%, transparent);
+}
+.gallery .luminous[href]:hover { color: var(--blue); }
+.gallery .luminous[href]:hover img { box-shadow: 0 14px 28px -12px var(--aura); }
+.gallery img { transition: box-shadow .25s; }
+.features .luminous { --reach: 165px; --fill: #ffffff80; --falloff: #ffffff2e; }
+.features .luminous::before { box-shadow: none; }
+.features .luminous::after { z-index: 1; }
+.features .luminous:nth-child(2) { --rim: #ff809d; }
+.features .luminous:nth-child(3) { --rim: #9382ff; }
+[data-theme="dark"] .features .luminous { --fill: #c0e5ff26; --falloff: #91caff0e; }
+@media (prefers-reduced-motion: reduce) {
+  .luminous:active:not(:disabled, .gallery a) { scale: 1; }
+  .luminous:not(:disabled, a:not([href])):hover::before { opacity: .65; }
+  .luminous:not(:disabled, a:not([href])):hover::after { opacity: 1; }
+}

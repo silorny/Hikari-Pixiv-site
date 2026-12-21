@@ -1,0 +1,81 @@
+:root {
+  --glide: cubic-bezier(.18,.9,.25,1);
+  --settle: cubic-bezier(.22,1.18,.34,1);
+}
+@property --wave-radius {
+  syntax: '<length>';
+  initial-value: 0px;
+  inherits: false;
+}
+@keyframes daylight {
+  from { --wave-radius: -54px; opacity: 0; }
+  23% { opacity: 1; }
+  to { --wave-radius: var(--reach-end); opacity: 1; }
+}
+@keyframes dissolve { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { translate: 0 22px; opacity: 0; } }
+@keyframes unfold { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes handset {
+  from { translate: var(--entry-x) 48px; rotate: var(--entry-angle); scale: .93; opacity: 0; }
+  60% { opacity: 1; }
+}
+@keyframes takeoff {
+  from { translate: -32% 24%; opacity: 0; rotate: 10deg; }
+  65% { translate: 3% -3%; rotate: -3deg; }
+  to { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+@keyframes twinkle {
+  0%, 100% { scale: 1; opacity: 1; }
+  46% { scale: .73; opacity: .48; rotate: 15deg; }
+}
+@keyframes turn { from { rotate: -60deg; scale: .86; } to { rotate: 0deg; scale: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One feathered edge moves over a still image of the prior theme. */
+  :root[data-change]::view-transition-old(root),
+  :root[data-change]::view-transition-new(root) {
+    animation: none; mix-blend-mode: normal;
+  }
+  :root[data-change="theme"]::view-transition-new(root) {
+    animation: daylight .74s cubic-bezier(.32,.08,.17,1) both;
+    mask-image: radial-gradient(circle at var(--origin-x) var(--origin-y),
+      black max(0px, var(--wave-radius) - 54px), transparent max(1px, var(--wave-radius) + 54px));
+  }
+  :root[data-change="locale"]::view-transition-new(root) { animation: dissolve .28s ease-out both; }
+  .theme svg { animation: turn .46s var(--settle); }
+  @supports not (view-transition-name: root) {
+    :root, .sky, article, .phone, .btn, header, #download { transition: color .4s, background-color .4s, box-shadow .4s; }
+  }
+
+  /* The title, painted stroke and devices arrive in the same gesture. */
+  .copy > * { animation: rise .68s var(--glide) backwards; }
+  .copy h1 { animation-delay: .07s; }
+  h1 svg { animation: unfold .58s var(--glide) .36s backwards; }
+  .copy .lead { animation-delay: .14s; }
+  .copy .actions { animation-delay: .21s; }
+  .copy .meta { animation-delay: .28s; }
+  .phone { animation: handset .93s var(--glide) backwards; }
+  .front { --entry-x: 12%; --entry-angle: 8deg; animation-delay: .08s; }
+  .back { --entry-x: -15%; --entry-angle: -11deg; animation-delay: .18s; }
+  .plane { animation: takeoff 1.05s var(--glide) .28s backwards; }
+  .star { animation: twinkle 4s ease-in-out infinite; }
+  .s2 { animation-delay: -1.2s; }
+  .s3 { animation-delay: -2.7s; }
+  .stage .phone, article svg, .excerpt, .gallery a[href], .btn .out, .repo .out {
+    transition: translate .54s var(--settle), rotate .54s var(--settle), box-shadow .35s, color .24s;
+  }
+  @media (hover:hover) {
+    .stage:hover .front { translate: -2% -1%; rotate: -1deg; }
+    .stage:hover .back { translate: 2% -.7%; rotate: 1.2deg; }
+    .gallery a[href]:hover { translate: 0 -7px; }
+    .feature-list article:hover svg { translate: 0 -4px; rotate: -2deg; }
+    .features article:is(:hover,:focus-within) .excerpt { translate: 0 -4px; }
+    .features article:is(:hover,:focus-within) svg { translate: 2px -2px; }
+    :is(.btn,.repo):hover .out { translate: 2px -2px; }
+  }
+  dialog[open] { overflow: visible; }
+  dialog[open]::backdrop { animation: dissolve .32s ease-out; }
+  dialog[open] .viewer-bar { animation: rise .34s var(--glide) .09s backwards; }
+  dialog.closing::backdrop, dialog.closing .viewer-bar { animation: dissolve .23s ease-in reverse both; }
+  dialog.closing { pointer-events: none; }
+}
